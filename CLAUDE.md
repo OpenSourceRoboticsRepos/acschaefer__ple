@@ -68,3 +68,10 @@ docker run --rm --name osrr_ple osrr/acschaefer__ple:demo
 
 To change the patch: copy `matlab/` twice (orig/work), edit work, `diff -ruN` with `a/`/`b/`
 prefixes into `docker/octave.patch` (applied with `patch -p1` in `/ple`).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/acschaefer__ple:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/acschaefer__ple:demo osrr/acschaefer__ple:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
