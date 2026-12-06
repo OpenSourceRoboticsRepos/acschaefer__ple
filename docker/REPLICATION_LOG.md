@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/octave.patch, docker/octave_compat/{angdiff,ismembertol,timeseries,optimoptions,gunzip}.m, docker/run_demo.m, docker/run_demo.sh
 base_image: ubuntu:24.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (data/carmen Carmen logs; scans simulated from random polygons as in gendata.m; paper results in matlab/output/eval.mat)
-demo: README example (extrlin on belgioioso scan 65) plus a mini runexp/evalexp: VVL, PLE, PLE+, IEF on 6 real Carmen scans and 6 simulated scans for n=10,20, RMSE compared with the paper's eval.mat means
+demo: "README example (extrlin on belgioioso scan 65) plus a mini runexp/evalexp: VVL, PLE, PLE+, IEF on 6 real Carmen scans and 6 simulated scans for n=10,20, RMSE compared with the paper's eval.mat means"
 run_command: docker build --progress=plain -t osrr/acschaefer__ple:demo . && docker run --rm --name osrr_ple osrr/acschaefer__ple:demo
 result: success
-result_detail: README example -> 10 vertices, 4 polylines; PLE+ lowest common-ray RMSE in all 4 cases (real n=10: PLE+ 0.077 vs PLE 0.103, VVL 0.320, IEF 0.465; paper 0.077/0.107/0.236/0.694); sim RMSE ~30% above paper means but same ranking
+result_detail: "README example -> 10 vertices, 4 polylines; PLE+ lowest common-ray RMSE in all 4 cases (real n=10: PLE+ 0.077 vs PLE 0.103, VVL 0.320, IEF 0.465; paper 0.077/0.107/0.236/0.694); sim RMSE ~30% above paper means but same ranking"
 fixes: run MATLAB code in Octave 8.4; patch copy in image (laserscan abstract-method block removed, matlab.mixin.Copyable -> handle + copy(), laserscan2.empty static, horzcat loops over classdef objects -> index loops, carmenread onCleanup nested function crashes Octave, splam/itepf name-value optional args + validators); shims angdiff, ismembertol, timeseries, optimoptions, gunzip (no in-place decompression); octave-statistics for normrnd/poissrnd/datasample
 image_size: 958 MB
 build_minutes: 1
 work_minutes: 75
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
