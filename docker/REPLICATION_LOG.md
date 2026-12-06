@@ -106,7 +106,8 @@ n = 20        rmse    rmsec   f       t[s]  | paper: rmse    rmsec   f
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2018/repos/acschaefer__ple
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/acschaefer__ple.git
+cd acschaefer__ple
 docker build --progress=plain -t osrr/acschaefer__ple:demo .
 docker run --rm --name osrr_ple osrr/acschaefer__ple:demo          # ~18 min, CPU only
 # larger / other settings:
